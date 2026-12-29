@@ -101,7 +101,6 @@ const toggleInput = document.getElementById('billing-toggle');
 if (toggleInput) {
   const monthlyPrices = document.querySelectorAll('[data-monthly]');
   const annualPrices = document.querySelectorAll('[data-annual]');
-  const periodLabels = document.querySelectorAll('.price-period');
   const monthlyLabel = document.querySelector('.label-monthly');
   const annualLabel = document.querySelector('.label-annual');
   const saveBadges = document.querySelectorAll('.save-badge');
@@ -110,7 +109,6 @@ if (toggleInput) {
     const isAnnual = toggleInput.checked;
     monthlyPrices.forEach(el => { el.style.display = isAnnual ? 'none' : 'block'; });
     annualPrices.forEach(el => { el.style.display = isAnnual ? 'block' : 'none'; });
-    periodLabels.forEach(el => { el.textContent = isAnnual ? 'per year · billed annually' : 'per month · cancel anytime'; });
     saveBadges.forEach(el => { el.style.display = isAnnual ? 'inline-block' : 'none'; });
     if (monthlyLabel) monthlyLabel.classList.toggle('active', !isAnnual);
     if (annualLabel) annualLabel.classList.toggle('active', isAnnual);
@@ -158,6 +156,8 @@ if (contactForm) {
 
 // ─── STRIPE CHECKOUT ───
 function openStripeCheckout(planKey) {
+  const toggle = document.getElementById('billing-toggle');
+  if (toggle && toggle.checked) planKey = planKey.replace('_monthly', '_annual');
   const links = window.STRIPE_LINKS || {};
   const url = links[planKey];
   if (url && !url.includes('YOUR_STRIPE')) {
